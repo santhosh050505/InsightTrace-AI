@@ -1,0 +1,53 @@
+name: Verify InsightTrace
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-disposable
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://app:ci-app@127.0.0.1:5432/insighttrace_dev
+      TEST_DATABASE_URL: postgresql://test_app:ci-test@127.0.0.1:5432/insighttrace_test
+      DEMO_SETUP_URL: postgresql://source_owner:ci-owner@127.0.0.1:5432/fashionkart
+      DEMO_SOURCE_URL: postgresql://fashionkart_reader:ci-reader@127.0.0.1:5432/fashionkart
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci --prefix backend && npm ci --prefix frontend
+      - name: Provision isolated CI databases
+        env:
+          PGPASSWORD: ci-disposable
+        run: |
+          psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE app LOGIN PASSWORD 'ci-app';
+          CREATE ROLE test_app LOGIN PASSWORD 'ci-test';
+          CREATE ROLE source_owner LOGIN PASSWORD 'ci-owner';
+          CREATE ROLE fashionkart_reader LOGIN PASSWORD 'ci-reader';
+          CREATE DATABASE insighttrace_dev OWNER app;
+          CREATE DATABASE insighttrace_test OWNER test_app;
+          CREATE DATABASE fashionkart OWNER source_owner;
+          SQL
+      - run: npm run lint --prefix backend
+      - run: npm run migrate --prefix backend && npm run demo:source --prefix backend
+      - run: npm test --prefix backend && npm test --prefix frontend
+      - run: npm run build --prefix frontend
+      - run: npm run test:browser --prefix frontend -- --operator
+

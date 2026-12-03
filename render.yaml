@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: insighttrace-api
+    runtime: node
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --prefix backend --omit=dev
+    startCommand: npm run demo --prefix backend && npm start --prefix backend
+    healthCheckPath: /api/health/db
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: AI_MAX_DAILY_GENERATION_CALLS
+        value: "10"
+      - key: FRONTEND_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+

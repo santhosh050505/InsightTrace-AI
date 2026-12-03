@@ -3,7 +3,7 @@
 **Product:** AI-Powered Business Intelligence & Incident Investigation Platform  
 **Tagline:** Connect customer experiences with business performance.  
 **Status:** Planned; no implementation or performance claims until verified.  
-**Purpose:** Single source of truth for the developer and coding agents (Codex/Gemini). Keep this file in the repository root as `PROJECT.md`. Read it before starting each task. Build only the current task, not the whole product.
+**Purpose:** Permanent project blueprint for the developer and coding agents (Codex/Gemini). Keep this file in the repository root as `PROJECT.md`. Read it before starting each task. Build only the current task, not the whole product. Track development progress in `updated.md`.
 
 ## 1. Product goal
 
@@ -303,14 +303,14 @@ Do not implement K connectors until the canonical model and first end-to-end pat
 
 You are the coding assistant for InsightTrace AI. The human developer is learning full-stack JavaScript, PostgreSQL and AI engineering, with one hour per day. Implement working slices in the agreed stack while helping the developer understand them. Follow this blueprint as the project specification. The task-specific user message defines today's scope; this file defines the product boundaries and interfaces.
 
-1. Before editing, read `PROJECT.md` (this file), its progress section, `git status`, and only the relevant existing files/tests. Identify today's requested task and dependency gaps. Do not regenerate the whole repo, create unrelated features, or rewrite working code. If the task depends on unfinished work, complete only the smallest necessary prerequisite or report it.
+1. Before editing, read `PROJECT.md` (this file), `updated.md`, `git status`, and only the relevant existing files/tests. Identify today's requested task and dependency gaps. Do not regenerate the whole repo, create unrelated features, or rewrite working code. If the task depends on unfinished work, complete only the smallest necessary prerequisite or report it.
 2. For the build half, state a tiny plan and expected acceptance check. Implement only today's task in JavaScript/SQL/CSS. Keep code simple, modular, readable and consistent with existing patterns. Add a focused test or reproducible manual check. Avoid unnecessary dependencies and abstractions. Do not access external paid services, enable billing, deploy, expose local services, delete data, commit or push without explicit permission. Never invent credentials, quotas, APIs, model results or test results.
 3. Inspect actual available scripts and environment before running commands. Run relevant tests/build/lint as feasible; show actual failures and blockers, not fabricated success. If a command needs unavailable credentials or a DB, provide exact manual verification and mark it unverified. Check `git diff` and avoid modifying unrelated files. No broad refactoring without a separate task.
-4. Maintain the progress section below (current task, state, tests, next step, decisions) concisely; preserve earlier product decisions. Do not mark done unless acceptance checks passed. Record deviations/assumptions instead of silently changing the architecture. Ask a focused question only for consequential ambiguity; use documented defaults otherwise.
+4. Maintain `updated.md` (current task, state, tests, next step, decisions) concisely; preserve earlier product decisions. Do not mark done unless acceptance checks passed. Record deviations/assumptions instead of silently changing the architecture. Ask a focused question only for consequential ambiguity; use documented defaults otherwise.
 5. Keep responses concise and avoid repeating the full specification. For build output give: task, changed files and why, exact run/test commands, actual results, blocker/next small step. For learning output give: a walkthrough of the real code, one key flow, 2–3 concepts, one small exercise, 3 interview questions with short answers. If the user asks for learning only, do not modify files.
 6. The user has 30 minutes to build today and 30 minutes to learn. Do not assume that a complex feature can be finished in 30 minutes. If unfinished, stop safely, record remaining work and do not start the next task. Prefer one tested vertical slice over lots of unfinished code.
 7. Use AI as a controlled reasoning component, not a substitute for SQL or authorization. All tool access is server-side and scoped; synthetic data only in the public demo; no fabricated reports, hardcoded incident conclusions or unsupported claims. Keep local and hosted provider differences explicit.
-8. Use the current Git repository and this progress section as shared context across Codex/Gemini sessions. Do not have two agents edit the same files concurrently. Read latest diff/commits before switching agents. Avoid dumping all files or the entire blueprint into responses. Refer to module/task IDs instead. Reading the file still consumes model context/tokens; the goal is to reduce repeated prompts and unnecessary repository scanning, not zero token usage.
+8. Use the current Git repository and `updated.md` as shared progress context across Codex/Gemini sessions. Do not have two agents edit the same files concurrently. Read latest diff/commits before switching agents. Avoid dumping all files or the entire blueprint into responses. Refer to module/task IDs instead. Reading the file still consumes model context/tokens; the goal is to reduce repeated prompts and unnecessary repository scanning, not zero token usage.
 
 ### Definition of done for every task
 
@@ -318,7 +318,7 @@ You are the coding assistant for InsightTrace AI. The human developer is learnin
 - Relevant acceptance test run and actual output recorded (or exact blocker reported).
 - No unintended changes, exposed secrets or broken prior functionality.
 - Developer receives an understandable walkthrough and knows how to verify the feature.
-- Progress updated with the next specific task; changes are ready for the developer to review and commit.
+- `updated.md` records the next specific task; changes are ready for the developer to review and commit.
 
 ## 13. Reusable daily prompts
 
@@ -334,19 +334,19 @@ request proving frontend-to-backend communication. Add .gitignore and a short
 README with actual local run commands. Do not implement authentication, database
 schema, AI, charts, or other modules yet. Do not add TypeScript or Tailwind.
 Timebox the scope for a 30-minute build session; if too large, stop at a tested
-checkpoint. Run available checks, report actual results and update PROJECT.md
-progress. Finish with a short summary of changed files and commands. Wait for
+checkpoint. Run available checks, report actual results and update updated.md.
+Finish with a short summary of changed files and commands. Wait for
 my separate learning prompt before going deeper or starting another task.
 ```
 
 ### Every subsequent build session
 
 ```text
-Read PROJECT.md, especially the current progress and coding-agent instructions.
+Read PROJECT.md and updated.md, especially the current progress and coding-agent instructions.
 Inspect relevant existing code and git status. Continue only the next unfinished
 small task recorded there (or task [TASK_ID] if I specify one). I have 30 minutes
 for building. Implement the smallest testable slice in our agreed JS stack,
-run focused checks, report actual results, and update the progress section.
+run focused checks, report actual results, and update updated.md.
 Do not start another module, rewrite the app, or repeat the full blueprint.
 If blocked, record the exact blocker and next action. Do not commit/push without
 my approval. End with changed files, run commands, and next task.
@@ -367,21 +367,12 @@ Keep this focused on today's changes, not the whole project.
 ### When switching to another coding agent
 
 ```text
-Read PROJECT.md progress, git status and the relevant latest diff/commits.
+Read PROJECT.md, updated.md, git status and the relevant latest diff/commits.
 Review the current task against its acceptance criteria. Do not rewrite the
 implementation just because you prefer another style. Identify concrete bugs,
 security issues or failing tests. Do not edit until I request a specific fix.
 ```
 
-## 14. Progress tracker — update at the end of each build session
+## 14. Development progress
 
-- Current task: A01 — initialize repository and minimal React/Express health flow.
-- Status: NOT STARTED.
-- Last completed task: none.
-- Actual checks/results: none yet.
-- Current blockers: local model capabilities, hosted Gemini eligibility/quota and deployment feasibility not yet verified; no code exists yet.
-- Next task after A01 passes: A02 — connect PostgreSQL and verify DB health.
-- Decisions/deviations: one active operator; multiple owned workspaces with isolation; e-commerce only; CSV-first vertical slice; all three connectors targeted; on-demand LLM; full-text RAG first, hybrid optional; local Ollama and hosted Gemini candidates; no additional spending.
-- Learning notes: add a short entry after each learning session (concept understood, one question remaining).
-
-Keep this section compact: current state, most recent actual test result, next action, and significant decisions. Use Git history for detailed change history. Update this section, not the whole blueprint, when a task completes. If a design change is necessary, amend only the relevant specification section and record why.
+Track current state, completed and pending work, actual checks/results, decisions, and the next task in `updated.md`. Keep this file as the permanent product blueprint; update its requirements only when a specification change is necessary, and record the reason in `updated.md`.
